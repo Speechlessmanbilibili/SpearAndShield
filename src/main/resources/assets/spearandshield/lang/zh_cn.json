@@ -1,0 +1,19 @@
+{
+  "spearandshield.configuration.title": "矛盾同举配置",
+  "spearandshield.configuration.section.spearandshield.local.toml": "本地通用设置",
+  "spearandshield.configuration.section.spearandshield.local.toml.title": "矛盾同举本地通用设置",
+  "spearandshield.configuration.general": "核心行为",
+  "spearandshield.configuration.general.tooltip": "控制主手举矛与副手举盾同步格挡的各项规则",
+  "spearandshield.configuration.enabled": "启用矛盾同举",
+  "spearandshield.configuration.enabled.tooltip": "开启后，主手举矛蓄力时副手盾牌将同步生效格挡与举盾动画，且保持满速与疾跑状态。",
+  "spearandshield.configuration.playersOnly": "仅对玩家生效",
+  "spearandshield.configuration.playersOnly.tooltip": "开启后仅玩家可使用矛盾同举；关闭后持有矛与盾牌的生物也会触发相同格挡逻辑。",
+  "spearandshield.configuration.overrideBlockDelayTicks": "自定义举盾延迟（刻）",
+  "spearandshield.configuration.overrideBlockDelayTicks.tooltip": "设为-1时遵循副手盾牌自身组件定义的举盾前摇（原版盾牌为5刻，自定义0前摇盾牌为0刻）；设为0或正整数时强制覆盖为指定刻数。",
+  "spearandshield.configuration.interruptSpearOnShieldDisable": "破盾时打断举矛",
+  "spearandshield.configuration.interruptSpearOnShieldDisable.tooltip": "关闭（默认）时，斧头等破盾攻击仅令副手盾牌进入冷却而不打断主手举矛冲锋；开启后将同时中断举矛。",
+  "spearandshield.configuration.interruptSpearOnShieldBreak": "盾毁时打断举矛",
+  "spearandshield.configuration.interruptSpearOnShieldBreak.tooltip": "关闭（默认）时，副手盾牌因耐久耗尽损毁后不中断主手举矛；开启后将同步停止使用主手矛。",
+  "spearandshield.configuration.ensureSpearNoSlowdown": "补齐第三方矛不减速组件",
+  "spearandshield.configuration.ensureSpearNoSlowdown.tooltip": "开启后，在默认组件加载阶段为缺少UseEffects组件的第三方动能武器（矛）自动补齐满速可疾跑属性（改动需重启生效）。"
+}

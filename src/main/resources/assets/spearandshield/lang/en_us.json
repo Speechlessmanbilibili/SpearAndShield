@@ -1,0 +1,19 @@
+{
+  "spearandshield.configuration.title": "SpearAndShield Configuration",
+  "spearandshield.configuration.section.spearandshield.local.toml": "Local Settings",
+  "spearandshield.configuration.section.spearandshield.local.toml.title": "SpearAndShield Local Settings",
+  "spearandshield.configuration.general": "Core Behavior",
+  "spearandshield.configuration.general.tooltip": "Controls simultaneous mainhand spear charging and offhand shield blocking",
+  "spearandshield.configuration.enabled": "Enable Dual Spear & Shield",
+  "spearandshield.configuration.enabled.tooltip": "When enabled, charging a mainhand spear also raises and blocks with an offhand shield without slowdown or sprint interruption.",
+  "spearandshield.configuration.playersOnly": "Players Only",
+  "spearandshield.configuration.playersOnly.tooltip": "When enabled, only players trigger dual spear-and-shield blocking. Disable to also allow mobs.",
+  "spearandshield.configuration.overrideBlockDelayTicks": "Override Block Delay (Ticks)",
+  "spearandshield.configuration.overrideBlockDelayTicks.tooltip": "Set to -1 to follow the offhand shield's own BlocksAttacks component delay (5 ticks for vanilla shields, 0 for custom instant shields), or 0+ to force a fixed tick delay.",
+  "spearandshield.configuration.interruptSpearOnShieldDisable": "Interrupt Spear on Shield Disable",
+  "spearandshield.configuration.interruptSpearOnShieldDisable.tooltip": "When disabled (default), shield-disabling hits only put the offhand shield on cooldown without interrupting the mainhand spear charge.",
+  "spearandshield.configuration.interruptSpearOnShieldBreak": "Interrupt Spear on Shield Break",
+  "spearandshield.configuration.interruptSpearOnShieldBreak.tooltip": "When disabled (default), breaking the offhand shield does not interrupt the mainhand spear charge.",
+  "spearandshield.configuration.ensureSpearNoSlowdown": "Ensure Modded Spears Do Not Slow Down",
+  "spearandshield.configuration.ensureSpearNoSlowdown.tooltip": "When enabled, kinetic weapons missing a UseEffects component automatically receive full-speed sprintable use effects during default component modification (requires restart)."
+}
