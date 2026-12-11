@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "SPEARANDSHIELD_DUAL_BLOCK",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "io/github/speechlessmanbilibili/spearandshield/client/DualBlockArmPose",
+        "field": "DUAL_BLOCK_ARM_POSE"
+      }
+    }
+  ]
+}

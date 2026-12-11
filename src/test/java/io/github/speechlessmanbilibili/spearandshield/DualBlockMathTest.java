@@ -7,10 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * {@link DualBlockMath} 纯逻辑单元测试，覆盖角度扇区、前摇覆盖、破盾冷却与副手上下文判定边界。
+ * {@link DualBlockMath} 纯逻辑单元测试，覆盖角度扇区、举矛同步时机调控、平滑插值边界、破盾冷却与副手上下文判定。
  */
 class DualBlockMathTest {
     private static final double ANGLE_EPSILON = 1.0E-6;
+    private static final float FLOAT_EPSILON = 1.0E-6F;
 
     @Test
     void frontalAttackYieldsZeroRadians() {
@@ -56,20 +57,72 @@ class DualBlockMathTest {
     }
 
     @Test
-    void blockDelayOverrideAndValidationWorkAsExpected() {
-        // 配置为 -1 时遵循组件自身前摇
-        assertEquals(5, DualBlockMath.computeEffectiveBlockDelayTicks(5, -1));
-        assertEquals(0, DualBlockMath.computeEffectiveBlockDelayTicks(0, -1));
-        assertEquals(0, DualBlockMath.computeEffectiveBlockDelayTicks(-3, -1));
+    void timingModesAndSyncOffsetsComputeExpectedTicks() {
+        // 与举矛同步：合金矛 8 刻 + 偏移 0 = 8 刻；支持正负微调并钳制不低于 0
+        assertEquals(8, DualBlockMath.computeTargetRaiseTicks(DualBlockMath.TimingStrategy.SYNC_WITH_SPEAR, 8, 0, 0, 5));
+        assertEquals(6, DualBlockMath.computeTargetRaiseTicks(DualBlockMath.TimingStrategy.SYNC_WITH_SPEAR, 8, 0, -2, 5));
+        assertEquals(10, DualBlockMath.computeTargetRaiseTicks(DualBlockMath.TimingStrategy.SYNC_WITH_SPEAR, 8, 0, 2, 5));
+        assertEquals(0, DualBlockMath.computeTargetRaiseTicks(DualBlockMath.TimingStrategy.SYNC_WITH_SPEAR, 8, 5, -20, 5));
 
-        // 配置为非负数时强制覆盖
-        assertEquals(0, DualBlockMath.computeEffectiveBlockDelayTicks(5, 0));
-        assertEquals(10, DualBlockMath.computeEffectiveBlockDelayTicks(5, 10));
+        // 遵循盾牌组件：保留 0 前摇神盾或原版 5 刻盾
+        assertEquals(0, DualBlockMath.computeTargetRaiseTicks(DualBlockMath.TimingStrategy.SHIELD_COMPONENT, 8, 0, 3, 5));
+        assertEquals(5, DualBlockMath.computeTargetRaiseTicks(DualBlockMath.TimingStrategy.SHIELD_COMPONENT, 8, 5, 3, 2));
+        assertEquals(0, DualBlockMath.computeTargetRaiseTicks(DualBlockMath.TimingStrategy.SHIELD_COMPONENT, 8, -3, 0, 5));
+
+        // 固定刻数模式
+        assertEquals(0, DualBlockMath.computeTargetRaiseTicks(DualBlockMath.TimingStrategy.FIXED_TICKS, 8, 5, 0, 0));
+        assertEquals(12, DualBlockMath.computeTargetRaiseTicks(DualBlockMath.TimingStrategy.FIXED_TICKS, 8, 5, 0, 12));
+
+        // 空模式安全回退至 SYNC_WITH_SPEAR
+        assertEquals(10, DualBlockMath.computeTargetRaiseTicks(null, 10, 5, 0, 0));
 
         assertFalse(DualBlockMath.hasMetBlockDelay(-1, 0));
-        assertFalse(DualBlockMath.hasMetBlockDelay(4, 5));
-        assertTrue(DualBlockMath.hasMetBlockDelay(5, 5));
+        assertFalse(DualBlockMath.hasMetBlockDelay(7, 8));
+        assertTrue(DualBlockMath.hasMetBlockDelay(8, 8));
         assertTrue(DualBlockMath.hasMetBlockDelay(0, 0));
+    }
+
+    @Test
+    void raiseProgressAndEasingAlignEndpointsCleanly() {
+        // 第一人称连续按住时间：第 0 刻下限为 0，第 8 刻末帧趋近 8.0
+        assertEquals(0.0F, DualBlockMath.computeFirstPersonTimeHeld(0, 0.5F), FLOAT_EPSILON);
+        assertEquals(0.5F, DualBlockMath.computeFirstPersonTimeHeld(1, 0.5F), FLOAT_EPSILON);
+        assertEquals(8.0F, DualBlockMath.computeFirstPersonTimeHeld(8, 1.0F), FLOAT_EPSILON);
+        assertEquals(7.0F, DualBlockMath.computeFirstPersonTimeHeld(8, Float.NaN), FLOAT_EPSILON);
+
+        // 线性进度：finishTicks <= 0 时瞬间为 1.0，其余严格线性钳制在 [0, 1]
+        assertEquals(1.0F, DualBlockMath.computeRaiseProgress(0.0F, 0), FLOAT_EPSILON);
+        assertEquals(0.0F, DualBlockMath.computeRaiseProgress(0.0F, 8), FLOAT_EPSILON);
+        assertEquals(0.5F, DualBlockMath.computeRaiseProgress(4.0F, 8), FLOAT_EPSILON);
+        assertEquals(1.0F, DualBlockMath.computeRaiseProgress(8.0F, 8), FLOAT_EPSILON);
+        assertEquals(1.0F, DualBlockMath.computeRaiseProgress(12.0F, 8), FLOAT_EPSILON);
+        assertEquals(0.0F, DualBlockMath.computeRaiseProgress(Float.NaN, 8), FLOAT_EPSILON);
+
+        // 正弦缓动：端点精确 0 / 0.5 / 1 且单调无过冲
+        assertEquals(0.0F, DualBlockMath.easeRaiseProgress(0.0F), FLOAT_EPSILON);
+        assertEquals(0.5F, DualBlockMath.easeRaiseProgress(0.5F), FLOAT_EPSILON);
+        assertEquals(1.0F, DualBlockMath.easeRaiseProgress(1.0F), FLOAT_EPSILON);
+        assertEquals(0.0F, DualBlockMath.easeRaiseProgress(-0.2F), FLOAT_EPSILON);
+        assertEquals(1.0F, DualBlockMath.easeRaiseProgress(1.5F), FLOAT_EPSILON);
+        assertTrue(DualBlockMath.easeRaiseProgress(0.25F) < 0.25F);
+        assertTrue(DualBlockMath.easeRaiseProgress(0.75F) > 0.75F);
+    }
+
+    @Test
+    void modelHandoffBoundariesPreventDoubleTransformAndFlicker() {
+        // 第一人称：平滑开启且 finishTicks = 8 时，0..8 刻由 RenderHandEvent 插值，第 9 刻起交接给 shield_blocking
+        assertFalse(DualBlockMath.shouldUseBlockingModelInFirstPerson(true, 0, 8));
+        assertFalse(DualBlockMath.shouldUseBlockingModelInFirstPerson(true, 8, 8));
+        assertTrue(DualBlockMath.shouldUseBlockingModelInFirstPerson(true, 9, 8));
+        assertTrue(DualBlockMath.shouldUseBlockingModelInFirstPerson(false, 0, 8));
+        assertTrue(DualBlockMath.shouldUseBlockingModelInFirstPerson(true, 0, 0));
+
+        // 第三人称：ticksUsingItem 无 -1 偏移，第 8 刻到达 100% 并交接给 shield_blocking
+        assertFalse(DualBlockMath.shouldUseBlockingModelInThirdPerson(true, 0, 8));
+        assertFalse(DualBlockMath.shouldUseBlockingModelInThirdPerson(true, 7, 8));
+        assertTrue(DualBlockMath.shouldUseBlockingModelInThirdPerson(true, 8, 8));
+        assertTrue(DualBlockMath.shouldUseBlockingModelInThirdPerson(false, 0, 8));
+        assertTrue(DualBlockMath.shouldUseBlockingModelInThirdPerson(true, 0, 0));
     }
 
     @Test

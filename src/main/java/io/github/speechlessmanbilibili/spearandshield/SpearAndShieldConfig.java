@@ -3,7 +3,7 @@ package io.github.speechlessmanbilibili.spearandshield;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 矛盾同举（SpearAndShield）模组的通用配置定义。
+ * 矛盾同举（SpearAndShield）模组的本地配置定义。
  * <p>
  * 所有读取方法均在配置未完成加载时安全回退至默认值，避免客户端早期预览渲染或默认组件阶段触发异常。
  */
@@ -12,7 +12,10 @@ public final class SpearAndShieldConfig {
 
     private static final ModConfigSpec.BooleanValue ENABLED;
     private static final ModConfigSpec.BooleanValue PLAYERS_ONLY;
-    private static final ModConfigSpec.IntValue OVERRIDE_BLOCK_DELAY_TICKS;
+    private static final ModConfigSpec.EnumValue<BlockTimingMode> BLOCK_TIMING_MODE;
+    private static final ModConfigSpec.IntValue SYNC_OFFSET_TICKS;
+    private static final ModConfigSpec.IntValue FIXED_BLOCK_DELAY_TICKS;
+    private static final ModConfigSpec.BooleanValue SMOOTH_VISUAL_RAISE;
     private static final ModConfigSpec.BooleanValue INTERRUPT_SPEAR_ON_SHIELD_DISABLE;
     private static final ModConfigSpec.BooleanValue INTERRUPT_SPEAR_ON_SHIELD_BREAK;
     private static final ModConfigSpec.BooleanValue ENSURE_SPEAR_NO_SLOWDOWN;
@@ -21,15 +24,24 @@ public final class SpearAndShieldConfig {
     private static final boolean DEFAULT_ENABLED = true;
     /** 默认仅玩家生效，避免持有矛与盾的敌对生物意外过硬。 */
     private static final boolean DEFAULT_PLAYERS_ONLY = true;
-    /** 默认 -1 表示遵循副手盾牌自身的 BlocksAttacks 前摇设置。 */
-    private static final int DEFAULT_OVERRIDE_BLOCK_DELAY_TICKS = -1;
-    /** 允许自定义覆盖的最大前摇刻数（2 秒），防止误填极端值导致无法格挡。 */
-    private static final int MAX_OVERRIDE_BLOCK_DELAY_TICKS = 40;
+    /** 默认遵循副手盾牌自身前摇，确保视觉与举矛同频时不削弱 0 前摇自定义神盾的实际格挡生效时机。 */
+    private static final BlockTimingMode DEFAULT_BLOCK_TIMING_MODE = BlockTimingMode.SHIELD_COMPONENT;
+    /** 默认同步偏移为 0 刻（与举矛完成刻数完全一致）。 */
+    private static final int DEFAULT_SYNC_OFFSET_TICKS = 0;
+    /** 同步微调允许范围：前后各 1 秒（-20 ～ +20 刻）。 */
+    private static final int MIN_SYNC_OFFSET_TICKS = -20;
+    private static final int MAX_SYNC_OFFSET_TICKS = 20;
+    /** FIXED_TICKS 模式下的默认固定刻数（与原版普通盾牌 5 刻一致）。 */
+    private static final int DEFAULT_FIXED_BLOCK_DELAY_TICKS = 5;
+    /** 固定前摇允许上限（2 秒，即 40 刻）。 */
+    private static final int MAX_FIXED_BLOCK_DELAY_TICKS = 40;
+    /** 默认开启第一人称与第三人称平滑同步举盾动画。 */
+    private static final boolean DEFAULT_SMOOTH_VISUAL_RAISE = true;
     /** 默认被斧头等破盾攻击命中时仅令副手盾牌进入冷却，不打断主手举矛冲锋。 */
     private static final boolean DEFAULT_INTERRUPT_SPEAR_ON_SHIELD_DISABLE = false;
     /** 默认副手盾牌损毁时不打断主手举矛冲锋。 */
     private static final boolean DEFAULT_INTERRUPT_SPEAR_ON_SHIELD_BREAK = false;
-    /** 默认在默认组件修改阶段为缺少 UseEffects 的第三方动能武器补齐满速可疾跑组件。 */
+    /** 默认在默认组件修改阶段为未自定义 UseEffects 的第三方动能武器补齐满速可疾跑组件。 */
     private static final boolean DEFAULT_ENSURE_SPEAR_NO_SLOWDOWN = true;
 
     static {
@@ -45,9 +57,21 @@ public final class SpearAndShieldConfig {
                 .comment("开启后仅对玩家生效；关闭后持有矛与盾牌的生物也会触发同样的同步格挡与举盾姿态。")
                 .define("playersOnly", DEFAULT_PLAYERS_ONLY);
 
-        OVERRIDE_BLOCK_DELAY_TICKS = builder
-                .comment("自定义举盾前摇延迟（单位：刻）。设为 -1 时遵循副手盾牌自身 BlocksAttacks 组件的前摇设置；设为 0 或正整数时强制覆盖为该刻数。")
-                .defineInRange("overrideBlockDelayTicks", DEFAULT_OVERRIDE_BLOCK_DELAY_TICKS, -1, MAX_OVERRIDE_BLOCK_DELAY_TICKS);
+        BLOCK_TIMING_MODE = builder
+                .comment("实战格挡生效时机模式：SHIELD_COMPONENT（默认，遵循副手盾牌自身前摇，不削弱 0 前摇盾牌）、SYNC_WITH_SPEAR（严格等到主手举矛完成才生效格挡）、FIXED_TICKS（固定刻数）。")
+                .defineEnum("blockTimingMode", DEFAULT_BLOCK_TIMING_MODE);
+
+        SYNC_OFFSET_TICKS = builder
+                .comment("相对主手矛举起完成刻数的微调偏移（单位：刻，负数提前、正数延后，最终不低于 0），作用于平滑举盾动画以及 SYNC_WITH_SPEAR 格挡模式。")
+                .defineInRange("syncOffsetTicks", DEFAULT_SYNC_OFFSET_TICKS, MIN_SYNC_OFFSET_TICKS, MAX_SYNC_OFFSET_TICKS);
+
+        FIXED_BLOCK_DELAY_TICKS = builder
+                .comment("仅在 FIXED_TICKS 模式下生效：强制指定的实战格挡生效刻数（单位：刻，0 表示瞬举瞬挡）。")
+                .defineInRange("fixedBlockDelayTicks", DEFAULT_FIXED_BLOCK_DELAY_TICKS, 0, MAX_FIXED_BLOCK_DELAY_TICKS);
+
+        SMOOTH_VISUAL_RAISE = builder
+                .comment("开启后，第一人称与第三人称副手盾牌将按主手举矛进度（delayTicks + syncOffsetTicks）平滑抬起，在举矛完成瞬间精准衔接原版举盾姿态；关闭后恢复按下右键即瞬切姿态。")
+                .define("smoothVisualRaise", DEFAULT_SMOOTH_VISUAL_RAISE);
 
         INTERRUPT_SPEAR_ON_SHIELD_DISABLE = builder
                 .comment("关闭（默认）时，斧头等破盾攻击仅使副手盾牌进入冷却，不打断主手举矛冲锋；开启后将同时中断举矛。")
@@ -78,8 +102,20 @@ public final class SpearAndShieldConfig {
         return SPEC.isLoaded() ? PLAYERS_ONLY.get() : DEFAULT_PLAYERS_ONLY;
     }
 
-    public static int getOverrideBlockDelayTicks() {
-        return SPEC.isLoaded() ? OVERRIDE_BLOCK_DELAY_TICKS.get() : DEFAULT_OVERRIDE_BLOCK_DELAY_TICKS;
+    public static BlockTimingMode getBlockTimingMode() {
+        return SPEC.isLoaded() ? BLOCK_TIMING_MODE.get() : DEFAULT_BLOCK_TIMING_MODE;
+    }
+
+    public static int getSyncOffsetTicks() {
+        return SPEC.isLoaded() ? SYNC_OFFSET_TICKS.get() : DEFAULT_SYNC_OFFSET_TICKS;
+    }
+
+    public static int getFixedBlockDelayTicks() {
+        return SPEC.isLoaded() ? FIXED_BLOCK_DELAY_TICKS.get() : DEFAULT_FIXED_BLOCK_DELAY_TICKS;
+    }
+
+    public static boolean isSmoothVisualRaiseEnabled() {
+        return SPEC.isLoaded() ? SMOOTH_VISUAL_RAISE.get() : DEFAULT_SMOOTH_VISUAL_RAISE;
     }
 
     public static boolean shouldInterruptSpearOnShieldDisable() {
