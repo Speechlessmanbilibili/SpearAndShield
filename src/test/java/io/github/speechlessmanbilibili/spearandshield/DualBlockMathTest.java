@@ -152,4 +152,16 @@ class DualBlockMathTest {
         assertFalse(DualBlockMath.matchesOffhandHandedness(false, true, false));
         assertFalse(DualBlockMath.matchesOffhandHandedness(false, false, false));
     }
+
+    @Test
+    void mountProtectionRespectsFlagsRiderStateAndVoidBypass() {
+        assertTrue(DualBlockMath.shouldProtectMountFromDamage(true, true, false, true));
+        // 放行虚空与 /kill 等无视无敌伤害
+        assertFalse(DualBlockMath.shouldProtectMountFromDamage(true, true, true, true));
+        // 骑手未举盾时不保护
+        assertFalse(DualBlockMath.shouldProtectMountFromDamage(true, true, false, false));
+        // 配置或总开关关闭时不保护
+        assertFalse(DualBlockMath.shouldProtectMountFromDamage(true, false, false, true));
+        assertFalse(DualBlockMath.shouldProtectMountFromDamage(false, true, false, true));
+    }
 }

@@ -2,6 +2,7 @@ package io.github.speechlessmanbilibili.spearandshield;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -108,5 +109,33 @@ public final class DualBlockHelper {
         }
 
         return new ActiveShield(offhand, blocksAttacks, kineticWeapon);
+    }
+
+    /**
+     * 检查坐骑上是否存在正处于有效举盾状态的骑手（同时兼容矛盾同举与原版单手举盾）。
+     * <p>
+     * 覆盖所有可骑乘生物实体（马、驴、骡、骆驼、猪、炽足兽、快乐恶魂、鹦鹉螺与第三方模组坐骑等），
+     * 并遵循 {@link SpearAndShieldConfig#isPlayersOnly()} 配置以防止敌对骑乘生物意外获得坐骑无敌。
+     *
+     * @param mount 受击的潜在坐骑实体
+     * @return 若存在满足条件的举盾骑手则返回 {@code true}
+     */
+    public static boolean hasActiveBlockingRider(@Nullable LivingEntity mount) {
+        if (mount == null || !mount.isVehicle()) {
+            return false;
+        }
+        boolean playersOnly = SpearAndShieldConfig.isPlayersOnly();
+        for (Entity passenger : mount.getPassengers()) {
+            if (!(passenger instanceof LivingEntity rider)) {
+                continue;
+            }
+            if (playersOnly && !(rider instanceof Player)) {
+                continue;
+            }
+            if (rider.getItemBlockingWith() != null || findActiveOffhandShield(rider, true) != null) {
+                return true;
+            }
+        }
+        return false;
     }
 }

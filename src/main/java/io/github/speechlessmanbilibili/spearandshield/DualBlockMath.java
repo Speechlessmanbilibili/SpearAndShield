@@ -219,4 +219,24 @@ public final class DualBlockMath {
     ) {
         return mainArmIsRight ? isLeftHandContext : isRightHandContext;
     }
+
+    /**
+     * 判断坐骑当前受到的伤害是否应由骑手举盾状态直接免疫。
+     * <p>
+     * 即使开启全坐骑举盾无敌，仍放行带有 {@code #minecraft:bypasses_invulnerability} 标签的伤害（如虚空与 {@code /kill}）。
+     *
+     * @param modEnabled              模组总开关是否启用
+     * @param mountProtectionEnabled  坐骑举盾无敌开关是否启用
+     * @param bypassesInvulnerability 当前伤害是否无视无敌（虚空、{@code /kill} 等）
+     * @param hasBlockingRider        坐骑上是否存在正处于有效举盾状态的骑手
+     * @return 应免除本次坐骑伤害时返回 {@code true}
+     */
+    public static boolean shouldProtectMountFromDamage(
+            boolean modEnabled,
+            boolean mountProtectionEnabled,
+            boolean bypassesInvulnerability,
+            boolean hasBlockingRider
+    ) {
+        return modEnabled && mountProtectionEnabled && !bypassesInvulnerability && hasBlockingRider;
+    }
 }

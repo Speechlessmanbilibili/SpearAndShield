@@ -19,6 +19,8 @@
   "spearandshield.configuration.fixedBlockDelayTicks.tooltip": "仅在“固定刻数”模式下生效：强制指定副手盾牌开始生效格挡所需刻数（0表示瞬举瞬挡）。",
   "spearandshield.configuration.smoothVisualRaise": "举盾动画与举矛同步完成",
   "spearandshield.configuration.smoothVisualRaise.tooltip": "开启后，第一人称与第三人称副手盾牌按主手举矛进度平滑抬起，在举矛完成瞬间精准到位；关闭后恢复按下右键即瞬切。",
+  "spearandshield.configuration.protectMountWhileBlocking": "举盾时全坐骑无敌",
+  "spearandshield.configuration.protectMountWhileBlocking.tooltip": "开启后，骑手骑乘任意坐骑（马、骆驼、猪、炽足兽及模组坐骑等）并举盾（含矛盾同举与原版举盾）时，坐骑免疫除虚空与/kill外的一切伤害并弹飞弹射物。",
   "spearandshield.configuration.interruptSpearOnShieldDisable": "破盾时打断举矛",
   "spearandshield.configuration.interruptSpearOnShieldDisable.tooltip": "关闭（默认）时，斧头等破盾攻击仅令副手盾牌进入冷却而不打断主手举矛冲锋；开启后将同时中断举矛。",
   "spearandshield.configuration.interruptSpearOnShieldBreak": "盾毁时打断举矛",

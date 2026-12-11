@@ -52,13 +52,25 @@ public final class DualBlockEventHandler {
             return;
         }
 
-        float incomingDamage = event.getAmount();
-        if (incomingDamage <= 0.0F || Float.isNaN(incomingDamage)) {
+        LivingEntity defender = event.getEntity();
+        if (!(defender.level() instanceof ServerLevel serverLevel)) {
             return;
         }
 
-        LivingEntity defender = event.getEntity();
-        if (!(defender.level() instanceof ServerLevel serverLevel)) {
+        DamageSource source = event.getSource();
+        // 全坐骑举盾无敌：骑手处于矛盾同举或原版举盾状态时，坐骑免疫除虚空与 /kill 外的一切伤害（含雪球等 0 伤击退）
+        if (DualBlockMath.shouldProtectMountFromDamage(
+                SpearAndShieldConfig.isEnabled(),
+                SpearAndShieldConfig.isProtectMountWhileBlockingEnabled(),
+                source.is(DamageTypeTags.BYPASSES_INVULNERABILITY),
+                DualBlockHelper.hasActiveBlockingRider(defender)
+        )) {
+            event.setCanceled(true);
+            return;
+        }
+
+        float incomingDamage = event.getAmount();
+        if (incomingDamage <= 0.0F || Float.isNaN(incomingDamage)) {
             return;
         }
 
@@ -67,7 +79,6 @@ public final class DualBlockEventHandler {
             return;
         }
 
-        DamageSource source = event.getSource();
         // 跳过会被原版无敌帧完全免疫的低伤害，避免在无敌帧期间误扣副手盾牌耐久、误破盾与刷统计
         if (defender.damageCooldownTime > DAMAGE_COOLDOWN_INVULNERABLE_THRESHOLD
                 && !source.is(DamageTypeTags.BYPASSES_COOLDOWN)) {

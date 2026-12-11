@@ -16,6 +16,7 @@ public final class SpearAndShieldConfig {
     private static final ModConfigSpec.IntValue SYNC_OFFSET_TICKS;
     private static final ModConfigSpec.IntValue FIXED_BLOCK_DELAY_TICKS;
     private static final ModConfigSpec.BooleanValue SMOOTH_VISUAL_RAISE;
+    private static final ModConfigSpec.BooleanValue PROTECT_MOUNT_WHILE_BLOCKING;
     private static final ModConfigSpec.BooleanValue INTERRUPT_SPEAR_ON_SHIELD_DISABLE;
     private static final ModConfigSpec.BooleanValue INTERRUPT_SPEAR_ON_SHIELD_BREAK;
     private static final ModConfigSpec.BooleanValue ENSURE_SPEAR_NO_SLOWDOWN;
@@ -37,6 +38,8 @@ public final class SpearAndShieldConfig {
     private static final int MAX_FIXED_BLOCK_DELAY_TICKS = 40;
     /** 默认开启第一人称与第三人称平滑同步举盾动画。 */
     private static final boolean DEFAULT_SMOOTH_VISUAL_RAISE = true;
+    /** 默认开启骑乘举盾时全坐骑无敌保护（覆盖所有坐骑，放行虚空与指令致死伤害）。 */
+    private static final boolean DEFAULT_PROTECT_MOUNT_WHILE_BLOCKING = true;
     /** 默认被斧头等破盾攻击命中时仅令副手盾牌进入冷却，不打断主手举矛冲锋。 */
     private static final boolean DEFAULT_INTERRUPT_SPEAR_ON_SHIELD_DISABLE = false;
     /** 默认副手盾牌损毁时不打断主手举矛冲锋。 */
@@ -72,6 +75,10 @@ public final class SpearAndShieldConfig {
         SMOOTH_VISUAL_RAISE = builder
                 .comment("开启后，第一人称与第三人称副手盾牌将按主手举矛进度（delayTicks + syncOffsetTicks）平滑抬起，在举矛完成瞬间精准衔接原版举盾姿态；关闭后恢复按下右键即瞬切姿态。")
                 .define("smoothVisualRaise", DEFAULT_SMOOTH_VISUAL_RAISE);
+
+        PROTECT_MOUNT_WHILE_BLOCKING = builder
+                .comment("开启后，骑手在骑乘任意坐骑（马、骆驼、猪、炽足兽及第三方模组坐骑等）期间举盾（含矛盾同举与原版举盾）时，坐骑将免疫除虚空与 /kill 外的一切伤害并弹飞弹射物。")
+                .define("protectMountWhileBlocking", DEFAULT_PROTECT_MOUNT_WHILE_BLOCKING);
 
         INTERRUPT_SPEAR_ON_SHIELD_DISABLE = builder
                 .comment("关闭（默认）时，斧头等破盾攻击仅使副手盾牌进入冷却，不打断主手举矛冲锋；开启后将同时中断举矛。")
@@ -116,6 +123,10 @@ public final class SpearAndShieldConfig {
 
     public static boolean isSmoothVisualRaiseEnabled() {
         return SPEC.isLoaded() ? SMOOTH_VISUAL_RAISE.get() : DEFAULT_SMOOTH_VISUAL_RAISE;
+    }
+
+    public static boolean isProtectMountWhileBlockingEnabled() {
+        return SPEC.isLoaded() ? PROTECT_MOUNT_WHILE_BLOCKING.get() : DEFAULT_PROTECT_MOUNT_WHILE_BLOCKING;
     }
 
     public static boolean shouldInterruptSpearOnShieldDisable() {

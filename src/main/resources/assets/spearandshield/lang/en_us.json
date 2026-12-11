@@ -19,6 +19,8 @@
   "spearandshield.configuration.fixedBlockDelayTicks.tooltip": "Only used in Fixed Ticks mode: forces the exact tick delay before offhand shield blocking activates (0 for instant).",
   "spearandshield.configuration.smoothVisualRaise": "Sync Shield Raise Animation With Spear",
   "spearandshield.configuration.smoothVisualRaise.tooltip": "When enabled, first-person and third-person offhand shield raising smoothly interpolates to finish at the exact tick the mainhand spear finishes raising; disable for instant pose switching.",
+  "spearandshield.configuration.protectMountWhileBlocking": "Invulnerable Mounts While Blocking",
+  "spearandshield.configuration.protectMountWhileBlocking.tooltip": "When enabled, any ridden mount (horses, camels, pigs, striders, modded mounts, etc.) becomes invulnerable to non-void damage and deflects projectiles while its rider is actively blocking (dual spear-and-shield or vanilla shield).",
   "spearandshield.configuration.interruptSpearOnShieldDisable": "Interrupt Spear on Shield Disable",
   "spearandshield.configuration.interruptSpearOnShieldDisable.tooltip": "When disabled (default), shield-disabling hits only put the offhand shield on cooldown without interrupting the mainhand spear charge.",
   "spearandshield.configuration.interruptSpearOnShieldBreak": "Interrupt Spear on Shield Break",

@@ -1,15 +1,17 @@
 modLoader="javafml"
 loaderVersion="[3,)"
 license="${mod_license}"
+issueTrackerURL="https://github.com/Speechlessmanbilibili/SpearAndShield/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+displayURL="https://github.com/Speechlessmanbilibili/SpearAndShield"
 authors="${mod_author}"
 enumExtensions="META-INF/enumextensions.json"
 description='''
-在主手使用矛蓄力冲锋时同步启用副手盾牌格挡与双视角举盾表现，支持举盾完成时机与举矛同步，同时保持原版举矛的不减速与疾跑能力。
+在主手使用矛蓄力冲锋时同步启用副手盾牌格挡与双视角平滑举盾表现，支持举盾动画与举矛同频完成，同时完整保留原版举矛的不减速与疾跑能力。
 '''
 
 [[mixins]]
