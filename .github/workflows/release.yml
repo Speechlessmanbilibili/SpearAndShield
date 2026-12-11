@@ -89,6 +89,7 @@ jobs:
             listing=$(jar tf "$jar")
             for required in \
               "META-INF/LICENSE" \
+              "META-INF/COPYING.GPL" \
               "META-INF/neoforge.mods.toml" \
               "META-INF/enumextensions.json" \
               "spearandshield.mixins.json" \

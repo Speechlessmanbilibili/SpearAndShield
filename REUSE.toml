@@ -1,0 +1,35 @@
+version = 1
+
+# 默认规则：仓库内所有第一方源码、资源、配置、文档与 CI 工作流均采用 LGPL-3.0-or-later
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Speechlessmanbilibili"
+SPDX-License-Identifier = "LGPL-3.0-or-later"
+
+# 按 REUSE 3.3 官方 FAQ 针对纯 LGPL-3.0-or-later 项目的合规解法：
+# 为辅助说明文档声明 LGPL-3.0-or-later OR GPL-3.0-or-later，使随附的 LICENSES/GPL-3.0-or-later.txt
+# 满足“每个 LICENSES/ 下的协议文件均至少被一个受控文件引用”的强制条款，同时保持全部源码仅按 LGPL-3.0-or-later 授权
+[[annotations]]
+path = ["SECURITY.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Speechlessmanbilibili"
+SPDX-License-Identifier = "LGPL-3.0-or-later OR GPL-3.0-or-later"
+
+# 上游 Gradle Wrapper 归属 Gradle Inc.，采用 Apache-2.0；使用 closest 保留 gradlew/gradlew.bat 原生版权头，
+# 并为无文件头的 gradle-wrapper.jar 与 gradle-wrapper.properties 提供完整归属兜底
+[[annotations]]
+path = ["gradlew", "gradlew.bat", "gradle/wrapper/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Gradle Inc."
+SPDX-License-Identifier = "Apache-2.0"
+
+# 实机展示截图包含 Minecraft 原版视觉资产（归属 Mojang AB），仅作文档展示，不按 LGPL 再授权
+[[annotations]]
+path = ["docs/images/spear-and-shield-preview.png"]
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "2026 Speechlessmanbilibili",
+    "Mojang AB (depicted vanilla Minecraft assets)"
+]
+SPDX-License-Identifier = "LicenseRef-Minecraft-Screenshot"

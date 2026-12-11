@@ -1,0 +1,11 @@
+Custom Notice for In-Game Documentation Screenshots
+
+The screenshot file(s) covered by this reference (such as
+docs/images/spear-and-shield-preview.png) are in-game captures created for
+documenting SpearAndShield. They depict vanilla Minecraft visual assets
+whose intellectual property belongs to Mojang AB / Microsoft Corporation.
+
+These screenshot files are included solely for informational and visual
+documentation of this mod and are NOT relicensed under the GNU LGPL v3.0
+or GNU GPL v3.0. Any reuse must comply with the Minecraft Usage Guidelines
+published by Mojang AB.

@@ -136,6 +136,10 @@ JAVA_HOME='<path-to-jdk-25>' ./gradlew test build --no-daemon
 gh attestation verify spearandshield-26.3-<version>-neoforge.jar --repo Speechlessmanbilibili/SpearAndShield
 ```
 
-## 开源许可
+更多校验步骤与假冒分发反馈渠道见 [SECURITY.md](SECURITY.md)。
 
-本项目采用 [GNU Lesser General Public License v3.0 or later](LICENSE) 开源许可协议。
+## 开源许可与合规说明
+
+- 本项目源代码、配置、本地化词条与主要文档采用 [**GNU Lesser General Public License v3.0 or later**](LICENSE)（`LGPL-3.0-or-later`）开源，该协议并入了 [**GNU General Public License v3.0**](COPYING.GPL)。两份完整协议文本均随仓库及每个构建 JAR（`META-INF/LICENSE` 与 `META-INF/COPYING.GPL`）一并附带。
+- 仓库内各文件权属边界——包括上游 `Apache-2.0` 协议的 Gradle Wrapper 文件、按 REUSE 官方 FAQ 标注为 `LGPL-3.0-or-later OR GPL-3.0-or-later` 的 `SECURITY.md`，以及 `docs/images/spear-and-shield-preview.png` 中涉及 Mojang AB 版权、不按 LGPL 再授权的 Minecraft 原版游戏画面——均已在 [REUSE.toml](REUSE.toml) 与 `LICENSES/` 中明确声明。
+- 依据 GNU LGPL v3 并入的 GNU GPL v3 第 5(a) 条，任何修改版须附带显著的修改声明与修改日期。此外，本版权许可本身不授予任何商标、品牌标识或官方背书权利；修改版构建不得冒充 `Speechlessmanbilibili/SpearAndShield` 官方发布或歪曲来源。
