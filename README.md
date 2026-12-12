@@ -138,8 +138,12 @@ gh attestation verify spearandshield-26.3-<version>-neoforge.jar --repo Speechle
 
 See [SECURITY.md](SECURITY.md) for checksum verification instructions and reporting impersonated builds.
 
-## License & Compliance
+## License
 
-- Source code, configuration, localization, and main documentation in this repository are licensed under the [**GNU Lesser General Public License v3.0 or later**](LICENSE) (`LGPL-3.0-or-later`), which incorporates the [**GNU General Public License v3.0**](COPYING.GPL). Both full license texts are bundled in the repository and inside every built JAR (`META-INF/LICENSE` and `META-INF/COPYING.GPL`).
-- File-level copyright and license boundaries — including upstream `Apache-2.0` Gradle Wrapper files, `SECURITY.md` (`LGPL-3.0-or-later OR GPL-3.0-or-later` per the REUSE FAQ so `LICENSES/GPL-3.0-or-later.txt` is referenced), and the non-LGPL Mojang-owned vanilla assets depicted in `docs/images/spear-and-shield-preview.png` — are declared in [REUSE.toml](REUSE.toml) and `LICENSES/`.
-- Under Section 5(a) of the GNU GPL v3 (as incorporated into the GNU LGPL v3), modified versions must carry prominent notices stating that you modified them along with a relevant date. Separately, this copyright license does not grant trademark, branding, or endorsement rights; modified builds must not misrepresent their origin as official releases from `Speechlessmanbilibili/SpearAndShield`.
+This project is licensed under the [GNU Lesser General Public License v3.0 or later](LICENSE) (`LGPL-3.0-or-later`), incorporating the [GNU General Public License v3.0](COPYING.GPL).
+
+Per-file licensing details — including the preview screenshot depicting vanilla Minecraft assets (`docs/images/spear-and-shield-preview.png`) — are listed in [REUSE.toml](REUSE.toml) and `LICENSES/`.
+
+---
+
+*Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.*
