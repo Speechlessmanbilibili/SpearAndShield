@@ -43,6 +43,7 @@
 ### 2. 第一人称与第三人称平滑举盾，完成时机与举矛精准一致
 原版举矛拥有按材质决定的平滑抬起前摇 `KineticWeapon.delayTicks()`（下界合金矛 8 刻即 0.40 s、钻石矛 10 刻、铁矛 12 刻、木矛 15 刻），而原版盾牌默认按下即瞬切。本模组彻底消除了左右手错拍感：
 - **第一人称**：通过 NeoForge 原生 `RenderHandEvent` 配合精确 4×4 共轭变换矩阵（经真实 MC `PoseStack` 与 `ItemTransform` 实测，终点误差 `< 1.2e-7`），驱动副手盾牌从 `shield.json` 丝滑平移并旋转到 `shield_blocking.json`，在**主手矛刚好举起到位的那一帧无缝衔接原版举盾姿态**，零瞬移、零闪烁、零跳变；同时兼容非 `ShieldItem` 类的自定义格挡物品。
+- **Hold My Items 原生第一人称联动**：零硬依赖自动检测 [Hold My Items](https://modrinth.com/mod/hold-my-items)。当 HMI 已安装且启用时，自动让出原版第一人称矩阵，并在 HMI 副手脚本子步与蓝图信号评估期间精准桥接副手举盾状态，使 HMI 原生盾牌阻尼弹簧动画与第三方 HMI 动画包在主手举矛蓄力时同步丝滑举盾；若在游戏内关闭 HMI，则立即无缝回退至原版平滑举盾表现。
 - **第三人称与联机他视角**：通过 NeoForge 原生 `EnumProxy<HumanoidModel.ArmPose>` 与 `IArmPoseTransformer`（`META-INF/enumextensions.json`）联动 `RegisterRenderStateModifiersEvent`，在 F5 与联机其他玩家视野中，副手手臂同样跟随主手举矛进度从 `ArmPose.ITEM` 平滑抬至 `ArmPose.BLOCK`。
 
 ### 3. 视觉同频与实战格挡解耦调控，零削弱更自由
@@ -62,7 +63,7 @@
 - **完整复用原版规则**：严格遵循副手盾牌自身的 `DataComponents.BLOCKS_ATTACKS` 定义——水平朝向扇区角、伤害减免公式、`bypassedBy` 不可格挡标签、穿透箭矢（`getPierceLevel() > 0`）、格挡与破盾音效、耐久损耗、无敌帧防误扣耐久保护（`damageCooldownTime` 与 `lastHurt`）、近战反震与劫掠兽撞盾眩晕、箭矢与三叉戟弹飞（`ProjectileDeflection.REVERSE`）以及格挡统计与进度触发。
 - **破盾与盾毁默认不打断矛冲锋**：斧头或破盾长矛劈中副手盾时，默认仅令副手盾牌进入冷却（且在同击盾碎时安全跳过空栈，避免误冷却 `minecraft:air`），主手举矛冲锋丝毫不中断。
 - **全数据组件驱动兼容**：不写死原版物品 ID，开箱兼容全部 7 种原版矛、原版盾与旗帜盾、任何携带 `KINETIC_WEAPON` 与 `BLOCKS_ATTACKS` 组件的第三方模组武器，以及自定义 `/give` 指令盾牌（0 前摇、不可破盾、360° 全向格挡等特性全部原样生效）。
-- **极简 Mixin 暴露面**：仅保留 2 处克制的只读与桥接 Mixin（`LivingEntityAccessor` 访问受保护的 `lastHurt` 与 `blockedByItem`，以及仅 10 行的纯客户端 `IsUsingItemMixin` 保证材质包与自定义盾牌模型免覆写兼容），经全类常量池扫描确认专用服务端零客户端类泄露。
+- **极简 Mixin 暴露面**：基础核心仅保留 2 处克制的只读与桥接 Mixin（`LivingEntityAccessor` 访问受保护的 `lastHurt` 与 `blockedByItem`，以及仅 10 行的纯客户端 `IsUsingItemMixin` 保证材质包与自定义盾牌模型免覆写兼容）；Hold My Items 联动相关的纯客户端桥接 Mixin 均由 `SpearAndShieldMixinPlugin` 按需加载，未安装 HMI 时零额外注入，经全类常量池扫描确认专用服务端零客户端类泄露。
 
 ## 支持版本与下载
 

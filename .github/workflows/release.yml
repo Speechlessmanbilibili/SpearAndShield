@@ -97,8 +97,16 @@ jobs:
               "io/github/speechlessmanbilibili/spearandshield/DualBlockEventHandler.class" \
               "io/github/speechlessmanbilibili/spearandshield/client/SpearAndShieldClient.class" \
               "io/github/speechlessmanbilibili/spearandshield/client/DualBlockArmPose.class" \
+              "io/github/speechlessmanbilibili/spearandshield/client/HoldMyItemsBridgeState.class" \
+              "io/github/speechlessmanbilibili/spearandshield/client/HoldMyItemsCompat.class" \
+              "io/github/speechlessmanbilibili/spearandshield/mixin/HmiMixinPolicy.class" \
               "io/github/speechlessmanbilibili/spearandshield/mixin/LivingEntityAccessor.class" \
-              "io/github/speechlessmanbilibili/spearandshield/mixin/client/IsUsingItemMixin.class"; do
+              "io/github/speechlessmanbilibili/spearandshield/mixin/SpearAndShieldMixinPlugin.class" \
+              "io/github/speechlessmanbilibili/spearandshield/mixin/client/FirstPersonHandsAndItemsRendererMixin.class" \
+              "io/github/speechlessmanbilibili/spearandshield/mixin/client/HmiBlueprintSignalSamplerMixin.class" \
+              "io/github/speechlessmanbilibili/spearandshield/mixin/client/HmiScriptTickSystemMixin.class" \
+              "io/github/speechlessmanbilibili/spearandshield/mixin/client/IsUsingItemMixin.class" \
+              "io/github/speechlessmanbilibili/spearandshield/mixin/client/LivingEntityHmiClientMixin.class"; do
               if ! printf '%s\n' "$listing" | grep -Fx "$required" >/dev/null; then
                 echo "Missing ${required} in ${jar}" >&2
                 exit 1

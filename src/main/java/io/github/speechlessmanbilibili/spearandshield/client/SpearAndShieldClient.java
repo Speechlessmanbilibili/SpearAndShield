@@ -120,6 +120,11 @@ public final class SpearAndShieldClient {
             return;
         }
 
+        // Hold My Items 接管第一人称手部渲染时，由其原生盾牌弹簧脚本驱动举盾动画，避免叠加原版第一人称矩阵
+        if (HoldMyItemsCompat.isHmiFirstPersonOverhaulActive(player)) {
+            return;
+        }
+
         DualBlockHelper.ActiveShield active = DualBlockHelper.findActiveOffhandShield(player, false);
         if (active == null) {
             return;
@@ -265,6 +270,12 @@ public final class SpearAndShieldClient {
             ItemDisplayContext displayContext
     ) {
         if (entity == null || stack.isEmpty()) {
+            return false;
+        }
+
+        // Hold My Items 在第一人称经由 THIRD_PERSON_*_HAND 渲染独立盾牌副本并刻意保持 IsUsingItem=false，
+        // 交由其 Lua 弹簧脚本驱动举盾姿态；此处同步放手，避免与原生弹簧动画叠加导致模型翻折
+        if (HoldMyItemsCompat.isInHmiFirstPersonRender(entity)) {
             return false;
         }
 

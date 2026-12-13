@@ -2,12 +2,17 @@
   "required": true,
   "minVersion": "0.8",
   "package": "io.github.speechlessmanbilibili.spearandshield.mixin",
+  "plugin": "io.github.speechlessmanbilibili.spearandshield.mixin.SpearAndShieldMixinPlugin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "LivingEntityAccessor"
   ],
   "client": [
-    "client.IsUsingItemMixin"
+    "client.FirstPersonHandsAndItemsRendererMixin",
+    "client.HmiBlueprintSignalSamplerMixin",
+    "client.HmiScriptTickSystemMixin",
+    "client.IsUsingItemMixin",
+    "client.LivingEntityHmiClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1
