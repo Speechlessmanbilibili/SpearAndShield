@@ -12,7 +12,8 @@
     "client.HmiBlueprintSignalSamplerMixin",
     "client.HmiScriptTickSystemMixin",
     "client.IsUsingItemMixin",
-    "client.LivingEntityHmiClientMixin"
+    "client.LivingEntityHmiClientMixin",
+    "client.LocalPlayerHmiClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

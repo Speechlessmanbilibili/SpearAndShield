@@ -106,7 +106,8 @@ jobs:
               "io/github/speechlessmanbilibili/spearandshield/mixin/client/HmiBlueprintSignalSamplerMixin.class" \
               "io/github/speechlessmanbilibili/spearandshield/mixin/client/HmiScriptTickSystemMixin.class" \
               "io/github/speechlessmanbilibili/spearandshield/mixin/client/IsUsingItemMixin.class" \
-              "io/github/speechlessmanbilibili/spearandshield/mixin/client/LivingEntityHmiClientMixin.class"; do
+              "io/github/speechlessmanbilibili/spearandshield/mixin/client/LivingEntityHmiClientMixin.class" \
+              "io/github/speechlessmanbilibili/spearandshield/mixin/client/LocalPlayerHmiClientMixin.class"; do
               if ! printf '%s\n' "$listing" | grep -Fx "$required" >/dev/null; then
                 echo "Missing ${required} in ${jar}" >&2
                 exit 1

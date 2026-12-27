@@ -34,6 +34,7 @@ public final class HmiMixinPolicy {
     private static final String MIXIN_HMI_SCRIPT_TICK = ".client.HmiScriptTickSystemMixin";
     private static final String MIXIN_HMI_BLUEPRINT_SAMPLER = ".client.HmiBlueprintSignalSamplerMixin";
     private static final String MIXIN_HMI_LIVING_ENTITY = ".client.LivingEntityHmiClientMixin";
+    private static final String MIXIN_HMI_LOCAL_PLAYER = ".client.LocalPlayerHmiClientMixin";
     private static final String MIXIN_HMI_FIRST_PERSON_RENDERER = ".client.FirstPersonHandsAndItemsRendererMixin";
 
     private HmiMixinPolicy() {
@@ -52,6 +53,7 @@ public final class HmiMixinPolicy {
         }
         if (mixinClassName.endsWith(MIXIN_HMI_SCRIPT_TICK)
                 || mixinClassName.endsWith(MIXIN_HMI_LIVING_ENTITY)
+                || mixinClassName.endsWith(MIXIN_HMI_LOCAL_PLAYER)
                 || mixinClassName.endsWith(MIXIN_HMI_FIRST_PERSON_RENDERER)) {
             return hasHmiScriptTick;
         }

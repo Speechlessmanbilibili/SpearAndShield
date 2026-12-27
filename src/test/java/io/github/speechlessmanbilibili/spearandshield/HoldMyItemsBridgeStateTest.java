@@ -42,6 +42,8 @@ class HoldMyItemsBridgeStateTest {
             "io.github.speechlessmanbilibili.spearandshield.mixin.client.HmiBlueprintSignalSamplerMixin";
     private static final String HMI_LIVING_ENTITY =
             "io.github.speechlessmanbilibili.spearandshield.mixin.client.LivingEntityHmiClientMixin";
+    private static final String HMI_LOCAL_PLAYER =
+            "io.github.speechlessmanbilibili.spearandshield.mixin.client.LocalPlayerHmiClientMixin";
     private static final String HMI_FIRST_PERSON =
             "io.github.speechlessmanbilibili.spearandshield.mixin.client.FirstPersonHandsAndItemsRendererMixin";
 
@@ -122,21 +124,24 @@ class HoldMyItemsBridgeStateTest {
         assertFalse(HmiMixinPolicy.shouldApplyMixin(HMI_SCRIPT_TICK, false, false));
         assertFalse(HmiMixinPolicy.shouldApplyMixin(HMI_BLUEPRINT, false, false));
         assertFalse(HmiMixinPolicy.shouldApplyMixin(HMI_LIVING_ENTITY, false, false));
+        assertFalse(HmiMixinPolicy.shouldApplyMixin(HMI_LOCAL_PLAYER, false, false));
         assertFalse(HmiMixinPolicy.shouldApplyMixin(HMI_FIRST_PERSON, false, false));
 
         // 仅存在 ScriptTickSystem（兼容不含蓝图采样器的旧/新 HMI 变体）
         assertTrue(HmiMixinPolicy.shouldApplyMixin(HMI_SCRIPT_TICK, true, false));
         assertTrue(HmiMixinPolicy.shouldApplyMixin(HMI_LIVING_ENTITY, true, false));
+        assertTrue(HmiMixinPolicy.shouldApplyMixin(HMI_LOCAL_PLAYER, true, false));
         assertTrue(HmiMixinPolicy.shouldApplyMixin(HMI_FIRST_PERSON, true, false));
         assertFalse(HmiMixinPolicy.shouldApplyMixin(HMI_BLUEPRINT, true, false));
 
         // 蓝图采样器不能脱离 ScriptTickSystem 单独开启
         assertFalse(HmiMixinPolicy.shouldApplyMixin(HMI_BLUEPRINT, false, true));
 
-        // 完整安装 HMI 6.0+：4 个桥接 Mixin 全部启用
+        // 完整安装 HMI 6.0+：5 个桥接 Mixin 全部启用
         assertTrue(HmiMixinPolicy.shouldApplyMixin(HMI_SCRIPT_TICK, true, true));
         assertTrue(HmiMixinPolicy.shouldApplyMixin(HMI_BLUEPRINT, true, true));
         assertTrue(HmiMixinPolicy.shouldApplyMixin(HMI_LIVING_ENTITY, true, true));
+        assertTrue(HmiMixinPolicy.shouldApplyMixin(HMI_LOCAL_PLAYER, true, true));
         assertTrue(HmiMixinPolicy.shouldApplyMixin(HMI_FIRST_PERSON, true, true));
 
         // 空类路径安全探测与空类名保护
